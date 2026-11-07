@@ -164,6 +164,7 @@ revising older ideas as my views change.
   - [Git commit names: "Context: Title"](#git-commit-names-context-title)
   - [Simplifying complex branches](#simplifying-complex-branches)
   - [Iterative code review: clearing one layer at a time](#iterative-code-review-clearing-one-layer-at-a-time)
+  - [Resolve the cause, not just the review comment](#resolve-the-cause-not-just-the-review-comment)
   - [Single responsibility principle for merge requests](#single-responsibility-principle-for-merge-requests)
   - [The moving and changing anti-pattern](#the-moving-and-changing-anti-pattern)
   - [Deferred moving anti-pattern](#deferred-moving-anti-pattern)
@@ -2790,6 +2791,30 @@ Ideally, authors should fix simple and obvious issues before requesting a
 review. This allows reviewers to focus on more important problems earlier. In
 practice, however, this is not always possible, especially when early feedback
 is needed or the design itself is still under discussion.
+
+### Resolve the cause, not just the review comment
+
+Whatever the cause of a review comment, resolve it so that no future reviewer
+has a reason to raise the same comment again. Do not change the material only to
+satisfy the reviewer who raised the comment.
+
+A review comment can have one of these causes:
+
+- The reviewer does not have the necessary background or context.
+- The review material is incomplete or inconsistent.
+- The review material hides a real issue.
+
+Change the code, documentation, tests, or other review material so that the
+original concern is no longer justified or likely to occur.
+
+A comment that comes from a misunderstanding can still point to a problem in the
+material. Consider whether you can make the material clearer, so that the next
+reader does not misunderstand it in the same way.
+
+The goal is a changeset that is robust against similar review comments. Closed
+review threads alone are not the goal.
+
+See also [Capture invisible work](#capture-invisible-work).
 
 ### Single responsibility principle for merge requests
 
